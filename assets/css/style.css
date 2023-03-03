@@ -433,7 +433,7 @@ section {
   margin-bottom: 0;
 }
 .about .row img {
-  border-radius: 200px;
+  border-radius: 600px;
 }
 
 /*--------------------------------------------------------------
@@ -460,7 +460,7 @@ section {
   font-weight: 600;
   text-transform: uppercase;
   font-family: "Poppins", sans-serif;
-  color: #ff1361;
+  color: #fff800;
   margin-bottom: 10px;
 }
 
@@ -473,7 +473,9 @@ section {
   margin-bottom: 10px;
   border-radius: 10px;
 }
-
+.resume .resume-item a {
+  color: hsl(254, 100%, 87%);
+}
 .resume .resume-item ul {
   padding-left: 20px;
 }
@@ -495,7 +497,6 @@ section {
   left: -9px;
   top: 0;
   background: #fff;
-  border: 2px solid #0563bb;
 }
 
 /*--------------------------------------------------------------
@@ -523,14 +524,14 @@ section {
   font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
-  color: #c4c4c4;
+  color: #ffffff;
   margin-bottom: 5px;
   transition: all 0.3s ease-in-out;
 }
 
 .portfolio #portfolio-flters li:hover,
 .portfolio #portfolio-flters li.filter-active {
-  color: #ffff;
+  color: #fff800;
 }
 
 .portfolio #portfolio-flters li:last-child {
@@ -542,8 +543,9 @@ section {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  background: rgba(69, 80, 91, 0.8);
+  background: rgba(255, 255, 255, 0.3);
   border-radius: 10px;
+  padding: 20px;
 }
 
 .portfolio .portfolio-wrap::before {
@@ -631,7 +633,7 @@ section {
 }
 
 .portfolio .portfolio-wrap .portfolio-links a:hover {
-  color: #148af9;
+  color: #ff1361;
 }
 
 .portfolio .portfolio-wrap:hover::before {
@@ -660,7 +662,7 @@ section {
 # Portfolio Details
 --------------------------------------------------------------*/
 .portfolio-details {
-  padding-top: 40px;
+  padding-top: 60px;
 }
 
 .portfolio-details .portfolio-details-slider img {
