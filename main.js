@@ -14,13 +14,14 @@ try { saved = localStorage.getItem('lang'); } catch {}
 show(saved || ((navigator.language || '').startsWith('tr') ? 'tr' : 'en'));
 button.onclick = () => { show(lang === 'tr' ? 'en' : 'tr'); try { localStorage.setItem('lang', lang); } catch {} };
 
-// Fragman: YouTube ancak düğmeye basılınca yüklenir
+// Fragman: video dosyası ancak düğmeye basılınca yüklenir
 const player = document.getElementById('player'), stage = player.querySelector('div');
 document.querySelectorAll('.watch').forEach(b => b.onclick = () => {
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset[lang + 'Id']}?autoplay=1&rel=0`;
-  f.allow = 'autoplay; fullscreen; encrypted-media'; f.title = b.dataset.name; f.referrerPolicy = 'strict-origin-when-cross-origin';
-  stage.replaceChildren(f); player.showModal();
+  const v = document.createElement('video');
+  v.src = `video/${b.dataset[lang + 'Video']}.mp4`;
+  v.controls = v.autoplay = v.playsInline = true;
+  v.setAttribute('aria-label', b.dataset.name);
+  stage.replaceChildren(v); player.showModal();
 });
 player.querySelector('button').onclick = () => player.close();
 player.onclick = e => { if (e.target === player) player.close(); };
