@@ -14,13 +14,14 @@ nav{display:flex;gap:clamp(14px,3vw,30px);align-items:center;font-size:17px}nav 
 .hero{text-align:center;padding:clamp(120px,15vh,160px) var(--pad) 0;overflow:hidden}
 h1{font-size:clamp(38px,6.1vw,88px);line-height:1.04;letter-spacing:-.02em;max-width:15em;margin:0 auto;text-wrap:balance}
 .hero>p{font-size:clamp(18px,1.7vw,23px);max-width:34em;margin:22px auto 0;text-wrap:balance}
-.cast{--u:min(1vw,15px);position:relative;height:calc(var(--u)*34);width:calc(var(--u)*98);left:50%;transform:translateX(-50%);margin-top:clamp(24px,5vh,56px)}
-.cast a{position:absolute;bottom:calc(var(--u)*4.6);transition:transform .35s cubic-bezier(.3,1.8,.5,1);transform-origin:50% 100%;animation:in .7s cubic-bezier(.25,1.35,.45,1) backwards}
+.cast{--u:min(.8vw,12.8px);--g:calc(clamp(34px,5.6vw,80px)*.9);position:relative;height:calc(var(--u)*30 + var(--g));width:calc(var(--u)*122);left:50%;transform:translateX(-50%);margin-top:clamp(24px,5vh,56px)}
+.cast a{position:absolute;bottom:var(--g);transition:transform .35s cubic-bezier(.3,1.8,.5,1);transform-origin:50% 100%;animation:in .7s cubic-bezier(.25,1.35,.45,1) backwards}
 .cast a:hover{transform:translateY(-6%) rotate(-2deg)}.cast img{height:100%;width:auto;max-width:none}
-.c-knight{height:calc(var(--u)*22);left:1%;z-index:2}.c-ceo{height:calc(var(--u)*29);left:21.5%;animation-delay:.06s!important}
-.c-ball{height:calc(var(--u)*13.5);left:30.5%;z-index:3;animation-delay:.12s!important}.c-founder1{height:calc(var(--u)*25);left:39%;z-index:2;animation-delay:.18s!important}
-.c-founder2{height:calc(var(--u)*25);left:51.5%;z-index:2;animation-delay:.24s!important}.cast .c-winner{height:calc(var(--u)*24);left:62.5%;bottom:calc(var(--u)*9);animation-delay:.3s!important}
-.c-car{height:calc(var(--u)*14);left:62%;z-index:3;animation-delay:.36s!important}.c-calf{height:calc(var(--u)*18);left:80.5%;z-index:4;animation-delay:.42s!important}
+.c-knight{height:calc(var(--u)*22);left:0.8%;z-index:2}.c-ceo{height:calc(var(--u)*29);left:17.2%;animation-delay:.06s!important}
+.c-ball{height:calc(var(--u)*13.5);left:24.6%;z-index:3;animation-delay:.12s!important}.c-founder1{height:calc(var(--u)*25);left:31.1%;z-index:2;animation-delay:.18s!important}
+.c-founder2{height:calc(var(--u)*25);left:41.4%;z-index:2;animation-delay:.24s!important}.cast .c-winner{height:calc(var(--u)*24);left:50.4%;bottom:calc(var(--g) + var(--u)*4.4);animation-delay:.3s!important}
+.c-car{height:calc(var(--u)*14);left:50.0%;z-index:3;animation-delay:.36s!important}.c-calf{height:calc(var(--u)*18);left:65.6%;z-index:4;animation-delay:.42s!important}
+.c-police{height:calc(var(--u)*17.5);left:75.5%;z-index:3;animation-delay:.48s!important}
 @keyframes in{from{transform:translateY(60%) scale(.8);opacity:0}}
 .game{position:relative;background:var(--c);color:#fff;z-index:1}
 .game.light{color:var(--d)}
@@ -50,6 +51,6 @@ footer .by{grid-column:1/-1;font-size:15px;margin-top:20px;max-width:none}
 dialog{margin:auto;border:0;background:none;padding-top:58px;max-width:94vw;overflow:visible}dialog::backdrop{background:rgba(15,10,40,.86)}
 dialog video{display:block;max-width:94vw;max-height:calc(94dvh - 58px);min-height:min(50vh,240px);border-radius:18px;background:#000}
 dialog button{position:absolute;right:0;top:0;width:46px;height:46px;border-radius:14px;border:0;background:#fff;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
-@media(max-width:860px){.in,.flip .in{grid-template-columns:1fr;gap:44px}.flip .copy{order:0}.cast{--u:1.28vw;width:calc(var(--u)*98)}.c-knight{left:12%!important}.c-calf{left:70.5%!important}.cast .c-car,.cast .c-winner{left:53.5%}.cast .c-founder1{left:35.5%}.cast .c-founder2{left:45.5%}.cast .c-ceo{left:24%}.cast{height:calc(var(--u)*36)}.links{grid-template-columns:repeat(2,auto)}}
-@media(max-width:480px){body{font-size:17px}.brand{font-size:18px}nav a[href="#yts"]{display:none}.store{padding:12px 16px 12px 13px;font-size:17px}.name{gap:15px}}
+@media(max-width:860px){.in,.flip .in{grid-template-columns:1fr;gap:44px}.flip .copy{order:0}.cast{--u:.98vw;width:calc(var(--u)*102)}.cast .c-knight{left:1.0%}.cast .c-ceo{left:16.7%}.cast .c-ball{left:23.5%}.cast .c-founder1{left:29.4%}.cast .c-founder2{left:40.2%}.cast .c-winner{left:49.0%}.cast .c-car{left:48.0%}.cast .c-calf{left:63.7%}.cast .c-police{left:71.6%}.links{grid-template-columns:repeat(2,auto)}}
+@media(max-width:480px){body{font-size:17px}.brand{font-size:18px}nav a[href="#police"]{display:none}.store{padding:12px 16px 12px 13px;font-size:17px}.name{gap:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cast a{animation:none;transition:none}}
