@@ -26,3 +26,14 @@ document.querySelectorAll('.watch').forEach(b => b.onclick = () => {
 player.querySelector('button').onclick = () => player.close();
 player.onclick = e => { if (e.target === player) player.close(); };
 player.onclose = () => stage.replaceChildren();
+
+// Bölüm görünürken açılır, üst çubuktaki simgesi işaretlenir
+document.documentElement.classList.add('js');
+const games = document.querySelectorAll('.game'), dock = [...document.querySelectorAll('#dock a')];
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+const current = new IntersectionObserver(es => es.forEach(e => {
+  const a = dock.find(d => d.hash === '#' + e.target.id);
+  a.classList.toggle('on', e.isIntersecting);
+  e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}), { rootMargin: '-50% 0px -50% 0px' });
+games.forEach(g => { reveal.observe(g); current.observe(g); });
